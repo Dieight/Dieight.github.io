@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dieight 技术博客</title>
+    <link>https://dieight.github.io/blog/</link>
+    <description>GPU 着色器移植、实时物理渲染、本地优先应用与软件工程笔记。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://dieight.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Porting a Ray-Traced Black Hole from GLSL to HLSL</title>
+      <link>https://dieight.github.io/blog/porting-glsl-to-hlsl.html</link>
+      <guid>https://dieight.github.io/blog/porting-glsl-to-hlsl.html</guid>
+      <pubDate>Mon, 06 Jul 2026 11:45:00 +0800</pubDate>
+      <description>把 591 行 GLSL 着色器移植到 Windows Terminal 的 HLSL 接口——语言差异、API 约束和 Schwarzschild 测地线积分。</description>
+    </item>
+    <item>
+      <title>How I Built This Site with GitHub Pages</title>
+      <link>https://dieight.github.io/blog/building-github-pages.html</link>
+      <guid>https://dieight.github.io/blog/building-github-pages.html</guid>
+      <pubDate>Thu, 11 Jun 2026 16:22:00 +0800</pubDate>
+      <description>从零开始搭建 GitHub Pages 个人主页的完整记录：仓库配置、HTTPS、自动部署以及用 DESIGN.md 统一视觉语言。</description>
+    </item>
+  </channel>
+</rss>

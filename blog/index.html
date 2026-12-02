@@ -3,66 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog · Dieight</title>
-  <meta name="description" content="Technical writing by Dieight — shaders, rendering, GitHub Pages, and software engineering.">
-  <meta property="og:title" content="Blog · Dieight">
+  <title>技术博客 · Dieight</title>
+  <meta name="description" content="Dieight 的技术笔记：GPU 着色器移植、实时物理渲染、GitHub Pages 静态建站与软件工程实践。">
+  <meta property="og:title" content="技术博客 · Dieight">
+  <meta property="og:description" content="GPU 着色器移植、实时物理渲染、静态建站与软件工程笔记。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dieight.github.io/blog/">
+  <meta property="og:image" content="https://github.com/Dieight.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="Dieight 技术博客 RSS" href="https://dieight.github.io/rss.xml">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
-  <nav class="top-nav">
-    <a href="/" class="nav-brand">Dieight</a>
-    <ul class="nav-links">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#skills">Skills</a></li>
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/blog/">Blog</a></li>
-    </ul>
-    <a href="/#contact" class="button-primary">Contact</a>
+  <nav class="top-nav" aria-label="主导航">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="/" class="nav-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>Dieight</span>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="/#hero">简介</a></li>
+        <li><a href="/#showcase">作品</a></li>
+        <li><a href="/#skills">技术栈</a></li>
+        <li><a href="/blog/" class="is-active" aria-current="page">博客</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="/#contact" class="button-primary nav-cta">联系我</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </nav>
 
-  <section class="section">
-    <div class="section-inner">
-      <span class="eyebrow">Writing</span>
-      <h1 class="display-lg">All Posts</h1>
-
-      <div class="blog-list">
-        <article class="blog-row">
-          <span class="caption blog-date">Jun 2026</span>
-          <div class="blog-row-content">
-            <h2 class="card-title"><a href="porting-glsl-to-hlsl.html" class="link">Porting a Ray-Traced Black Hole from GLSL to HLSL</a></h2>
-            <p class="body">怎么把一个 591 行的 GLSL 着色器移植到 Windows Terminal 的 HLSL 接口——语言差异、API 限制和 Schwarzschild 测地线积分。</p>
-            <div class="tags"><span>HLSL</span><span>GLSL</span><span>Shader</span><span>Windows Terminal</span></div>
-          </div>
-        </article>
-
-        <article class="blog-row">
-          <span class="caption blog-date">Jun 2026</span>
-          <div class="blog-row-content">
-            <h2 class="card-title"><a href="building-github-pages.html" class="link">How I Built This Site with GitHub Pages</a></h2>
-            <p class="body">从零开始搭建一个 GitHub Pages 个人主页的完整过程：域名配置、HTTPS 证书、自动化部署，以及如何用 Design System 统一视觉风格。</p>
-            <div class="tags"><span>GitHub Pages</span><span>Static Site</span><span>Design System</span></div>
-          </div>
-        </article>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <a href="/#hero" class="mobile-link">简介</a>
+      <a href="/#showcase" class="mobile-link">作品展示</a>
+      <a href="/#skills" class="mobile-link">技术栈</a>
+      <a href="/blog/" class="mobile-link">技术博客</a>
+      <a href="/blackhole/" class="mobile-link">黑洞实时渲染器</a>
+      <a href="/#contact" class="mobile-link mobile-link-accent">联系与合作 →</a>
     </div>
-  </section>
+  </div>
+
+  <main>
+    <section class="section section-page-top">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow">Writing</span>
+          <h1 class="display-lg">全部文章</h1>
+          <p class="body-lg section-lead">记录着色器移植、实时渲染实验与个人项目背后的工程细节。</p>
+        </div>
+
+        <div class="blog-list">
+          <article class="blog-row">
+            <div class="blog-row-meta">
+              <time class="caption blog-date" datetime="2026-06">2026 · 06</time>
+              <span class="caption blog-read">约 6 分钟</span>
+            </div>
+            <div class="blog-row-content">
+              <h2 class="card-title"><a href="porting-glsl-to-hlsl.html" class="link">Porting a Ray-Traced Black Hole from GLSL to HLSL</a></h2>
+              <p class="body">怎么把一个 591 行的 GLSL 着色器移植到 Windows Terminal 的 HLSL 接口——语言差异、API 限制和 Schwarzschild 测地线积分。</p>
+              <div class="tags"><span>HLSL</span><span>GLSL</span><span>Shader</span><span>Windows Terminal</span></div>
+            </div>
+          </article>
+
+          <article class="blog-row">
+            <div class="blog-row-meta">
+              <time class="caption blog-date" datetime="2026-06">2026 · 06</time>
+              <span class="caption blog-read">约 4 分钟</span>
+            </div>
+            <div class="blog-row-content">
+              <h2 class="card-title"><a href="building-github-pages.html" class="link">How I Built This Site with GitHub Pages</a></h2>
+              <p class="body">从零开始搭建一个 GitHub Pages 个人主页的完整过程：仓库配置、HTTPS 证书、自动化部署，以及如何用 Design System 统一视觉风格。</p>
+              <div class="tags"><span>GitHub Pages</span><span>Static Site</span><span>Design System</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <a href="/" class="footer-brand">Dieight</a>
-      <nav>
-        <a href="/#about">About</a>
-        <a href="/#skills">Skills</a>
-        <a href="/#projects">Projects</a>
-        <a href="/blog/">Blog</a>
+      <nav aria-label="页脚导航">
+        <a href="/#hero">简介</a>
+        <a href="/#showcase">作品</a>
+        <a href="/#skills">技术栈</a>
+        <a href="/blog/">博客</a>
+        <a href="/blackhole/">黑洞 Demo</a>
+        <a href="/rss.xml">RSS</a>
       </nav>
       <span class="caption">&copy; 2026 Dieight</span>
     </div>
   </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>

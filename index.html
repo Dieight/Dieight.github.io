@@ -3,235 +3,494 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dieight · Developer, Shader Tinkerer, Focus App Builder</title>
-  <meta name="description" content="Dieight — developer building local-first focus apps, GPU shaders, and open-source tools. Explore projects, shader experiments, and blog posts.">
+  <title>Dieight · 开发者 · Shader 实验 · 本地优先应用</title>
+  <meta name="description" content="Dieight 的个人主页：3D 体素专注应用 Blockcolc、WebGL2/HLSL 相对论黑洞渲染器、DeepSeek Harness 插件与技术写作。">
   <meta name="author" content="Dieight">
-  <meta property="og:title" content="Dieight">
-  <meta property="og:description" content="Developer building local-first focus apps, GPU shaders, and open-source tools.">
+  <meta property="og:title" content="Dieight · 开发者 · Shader 实验 · 本地优先应用">
+  <meta property="og:description" content="写实时 GPU 着色器，做本地优先的专注工具，也折腾 AI Agent 插件。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dieight.github.io/">
   <meta property="og:image" content="https://github.com/Dieight.png">
   <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="Dieight 技术博客 RSS" href="https://dieight.github.io/rss.xml">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="page-home">
 
-  <nav class="top-nav">
-    <div class="nav-brand">Dieight</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="/blog/">Blog</a></li>
-    </ul>
-    <a href="#contact" class="button-primary">Contact</a>
+  <!-- 顶部导航栏 -->
+  <nav class="top-nav" aria-label="主导航">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#hero" class="nav-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>Dieight</span>
+        </a>
+        <span class="nav-chapter-pill" id="nav-chapter-pill" aria-live="polite">00 · 简介</span>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" data-nav="hero" class="is-active">简介</a></li>
+        <li><a href="#showcase" data-nav="showcase">作品</a></li>
+        <li><a href="#skills" data-nav="skills">技术栈</a></li>
+        <li><a href="/blog/" data-nav="blog">博客</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#contact" class="button-primary nav-cta">联系我</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </nav>
 
-  <header class="hero" id="about">
-    <div class="hero-inner">
-      <img class="avatar"
-           src="https://github.com/Dieight.png"
-           alt="Dieight"
-           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230f1011%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%235e6ad2%22 font-size=%2236%22 font-family=%22Inter,sans-serif%22 font-weight=%22600%22>D</text></svg>'">
+  <!-- 移动端折叠导航抽屉 -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <a href="#hero" class="mobile-link">00 · 个人简介</a>
+      <a href="#chapter-blockcolc" class="mobile-link">01 · Blockcolc 方块钟</a>
+      <a href="#chapter-blackhole" class="mobile-link">02 · Black-Hole-Star</a>
+      <a href="#chapter-ghostty" class="mobile-link">03 · Ghostty Blackhole</a>
+      <a href="#chapter-poker" class="mobile-link">04 · dsh-token-poker</a>
+      <a href="#skills" class="mobile-link">05 · 技术栈</a>
+      <a href="/blog/" class="mobile-link">06 · 技术博客</a>
+      <a href="#contact" class="mobile-link mobile-link-accent">联系与合作 →</a>
+    </div>
+  </div>
 
-      <div class="hero-text">
-        <h1 class="display-xl">Hi, I'm Dieight</h1>
-        <p class="subhead" id="typed-wrapper">
-          <span id="typed"></span><span class="cursor">|</span>
+  <!-- 右侧章节进度导轨（桌面端） -->
+  <aside class="chapter-rail" id="chapter-rail" aria-label="页面章节导览">
+    <button type="button" class="rail-dot is-active" data-target="#hero" data-rail="hero" aria-label="跳至个人简介">
+      <span class="rail-label">简介</span>
+    </button>
+    <button type="button" class="rail-dot" data-target="#chapter-blockcolc" data-rail="0" aria-label="跳至方块钟">
+      <span class="rail-label">方块钟</span>
+    </button>
+    <button type="button" class="rail-dot" data-target="#chapter-blackhole" data-rail="1" aria-label="跳至黑洞星">
+      <span class="rail-label">黑洞星</span>
+    </button>
+    <button type="button" class="rail-dot" data-target="#chapter-ghostty" data-rail="2" aria-label="跳至终端黑洞">
+      <span class="rail-label">终端黑洞</span>
+    </button>
+    <button type="button" class="rail-dot" data-target="#chapter-poker" data-rail="3" aria-label="跳至德州扑克">
+      <span class="rail-label">德州扑克</span>
+    </button>
+    <button type="button" class="rail-dot" data-target="#skills" data-rail="skills" aria-label="跳至技术栈">
+      <span class="rail-label">技术栈</span>
+    </button>
+    <button type="button" class="rail-dot" data-target="#blog" data-rail="blog" aria-label="跳至博客">
+      <span class="rail-label">博客</span>
+    </button>
+  </aside>
+
+  <main>
+    <!-- 00 · 首屏个人简介 -->
+    <header class="hero-stage" id="hero">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-identity">
+          <div class="avatar-orbit">
+            <img class="avatar"
+                 src="https://github.com/Dieight.png"
+                 alt="Dieight 的头像"
+                 width="76"
+                 height="76"
+                 decoding="async"
+                 onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230f1011%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2262%22 text-anchor=%22middle%22 fill=%22%235e6ad2%22 font-size=%2242%22 font-family=%22Inter,sans-serif%22 font-weight=%22600%22>D</text></svg>'">
+          </div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Shader 折腾者 · 本地优先应用 · AI Agent 插件</span>
+          </div>
+        </div>
+
+        <h1 class="display-xl hero-title">
+          你好，我是 <span class="accent-text">Dieight</span>
+        </h1>
+
+        <p class="hero-lead">
+          写实时 GPU 光线追踪着色器，做把专注变成 3D 建造的本地优先应用，也给大模型 Harness 写点有趣的交互插件。
         </p>
-        <p class="body-lg">
-          Building elegant software, exploring new technologies, and sharing knowledge through writing.
-        </p>
+
+        <div class="hero-metrics" aria-label="个人方向概览">
+          <div class="metric-item">
+            <span class="metric-value">WebGL2 / HLSL</span>
+            <span class="metric-label">广义相对论实时渲染</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">React + Capacitor</span>
+            <span class="metric-label">跨端本地优先应用</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">TypeScript / LLM</span>
+            <span class="metric-label">Agent 工具与插件</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#chapter-blockcolc" class="button-primary button-lg">
+            <span>向下滚动探索作品</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+          <a href="blackhole/index.html" class="button-secondary button-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)"/></svg>
+            <span>直接体验黑洞渲染器</span>
+          </a>
+          <a href="https://github.com/Dieight" class="button-tertiary button-lg" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
       </div>
 
-      <div class="hero-actions">
-        <a href="#projects" class="button-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          View Projects
-        </a>
-        <a href="https://github.com/Dieight" class="button-secondary" target="_blank">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-mouse"><span class="scroll-cue-wheel"></span></span>
+        <span>SCROLL · 舞台随滑动实时变形</span>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <section class="section" id="skills">
-    <div class="section-inner">
-      <span class="eyebrow">Tech Stack</span>
-      <h2 class="display-lg">What I Work With</h2>
-      <div class="card-grid">
-        <div class="feature-card">
-          <h3 class="card-title">TypeScript / React</h3>
-          <p class="body">Frontend architecture for cross-platform apps — component design, state management, and monorepo tooling.</p>
-          <div class="tags"><span>React</span><span>TypeScript</span><span>pnpm</span></div>
-        </div>
-        <div class="feature-card">
-          <h3 class="card-title">GPU Shaders</h3>
-          <p class="body">Pixel shader programming for terminals and real-time rendering — GLSL and HLSL ports across platforms.</p>
-          <div class="tags"><span>GLSL</span><span>HLSL</span><span>Windows Terminal</span><span>Ghostty</span></div>
-        </div>
-        <div class="feature-card">
-          <h3 class="card-title">Real-Time Rendering</h3>
-          <p class="body">Screen-space approximations of physical phenomena — geodesic integration, ray-marching, and tone mapping.</p>
-          <div class="tags"><span>Ray Tracing</span><span>Schwarzschild</span><span>Numerical Integration</span></div>
-        </div>
-        <div class="feature-card">
-          <h3 class="card-title">Android / Capacitor</h3>
-          <p class="body">Shipping web-based apps to Android — WebView container integration, native builds, and APK assembly.</p>
-          <div class="tags"><span>Android</span><span>Capacitor</span><span>APK Build</span></div>
-        </div>
-        <div class="feature-card">
-          <h3 class="card-title">3D Models & Voxels</h3>
-          <p class="body">Parsing and rendering structured 3D content — blueprint formats, voxel worlds, and resource packs.</p>
-          <div class="tags"><span>Voxel</span><span>Litematic</span><span>Resource Packs</span></div>
-        </div>
-        <div class="feature-card">
-          <h3 class="card-title">Local-First Data</h3>
-          <p class="body">Offline-first data architecture — browser storage, backups, statistics, and model/dataset handling.</p>
-          <div class="tags"><span>IndexedDB</span><span>JSON Backup</span><span>Local Storage</span><span>Data Models</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- 01–04 · 滚动驱动吸顶交互舞台 -->
+    <section class="showcase-section" id="showcase" aria-label="代表作品动态展示">
+      <div class="showcase-inner">
+        <div class="showcase-layout">
 
-  <section class="section" id="projects">
-    <div class="section-inner">
-      <span class="eyebrow">Projects</span>
-      <h2 class="display-lg">What I've Built</h2>
-      <div class="card-grid">
-        <article class="feature-card project-card">
-          <div class="project-card-header">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e6ad2" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-20 12 12)"/></svg>
-            <a href="https://github.com/Dieight/black-hole-star" class="project-link" target="_blank" aria-label="View on GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-          <h3 class="card-title">Black-Hole-Star · 气体包裹的黑洞</h3>
-          <p class="body">基于 Naidu et al. 2026 (Nature) 的宇宙黎明黑洞 MoM-BH*-1 实时渲染——Schwarzschild 测地线透镜、相对论束流吸积盘、气体红化包层（"小红点" LRD 模型）。WebGL2 单文件零依赖。</p>
-          <div class="badges">
-            <img src="https://img.shields.io/github/stars/Dieight/black-hole-star?style=flat-square&label=Stars&color=5e6ad2" alt="GitHub stars" loading="lazy">
-            <img src="https://img.shields.io/github/license/Dieight/black-hole-star?style=flat-square&label=License&color=5e6ad2" alt="License" loading="lazy">
-          </div>
-          <div class="tags"><span>WebGL2</span><span>GLSL</span><span>Ray Tracing</span><span>GR</span></div>
-          <div class="project-card-footer">
-            <a href="blackhole/index.html" class="badge-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              在线体验
-            </a>
-          </div>
-        </article>
-        <article class="feature-card project-card">
-          <div class="project-card-header">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e6ad2" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <a href="https://github.com/Dieight/ghostty-blackhole-for-windows" class="project-link" target="_blank" aria-label="View on GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-          <h3 class="card-title">Ghostty Blackhole for Windows</h3>
-          <p class="body">GLSL ray-traced black hole shader ported to Windows Terminal HLSL. Schwarzschild geodesics, accretion disk, photon ring, pomodoro mode.</p>
-          <div class="badges">
-            <img src="https://img.shields.io/github/stars/Dieight/ghostty-blackhole-for-windows?style=flat-square&label=Stars&color=5e6ad2" alt="GitHub stars" loading="lazy">
-            <img src="https://img.shields.io/github/license/Dieight/ghostty-blackhole-for-windows?style=flat-square&label=License&color=5e6ad2" alt="License" loading="lazy">
-          </div>
-          <div class="tags"><span>HLSL</span><span>GLSL</span><span>Ray Tracing</span><span>GR</span></div>
-        </article>
-        <article class="feature-card project-card">
-          <div class="project-card-header">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e6ad2" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <a href="https://github.com/Dieight/blockcolc" class="project-link" target="_blank" aria-label="View on GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-          <h3 class="card-title">Blockcolc / 方块钟</h3>
-          <p class="body">Local-first focus timer app. Break down large tasks into building constructions — complete focus sessions to see your tower rise. React + Capacitor, Android & Web.</p>
-          <div class="tags"><span>React</span><span>Android</span><span>TypeScript</span><span>Pomodoro</span></div>
-          <div class="project-card-footer">
-            <a href="https://github.com/Dieight/blockcolc/releases" class="badge-link" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download APK
-            </a>
-          </div>
-        </article>
-        <article class="feature-card project-card">
-          <div class="project-card-header">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e6ad2" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <a href="https://github.com/Dieight/dsh-token-poker" class="project-link" target="_blank" aria-label="View on GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-          <h3 class="card-title">dsh-token-poker</h3>
-          <p class="body">DeepSeek Harness 插件——Agent 陪玩的虚拟筹码德州扑克（token-poker 移植）。React 18 牌桌 + DSH LLM AI 对手 + 设置页面板，85 项测试。</p>
-          <div class="badges">
-            <img src="https://img.shields.io/npm/v/dsh-token-poker?style=flat-square&label=npm&color=5e6ad2" alt="npm version" loading="lazy">
-            <img src="https://img.shields.io/npm/l/dsh-token-poker?style=flat-square&label=License&color=5e6ad2" alt="License" loading="lazy">
-          </div>
-          <div class="tags"><span>DSH</span><span>TypeScript</span><span>React</span><span>LLM</span></div>
-        </article>
-      </div>
-      <div class="section-cta">
-        <a href="https://github.com/Dieight" class="button-secondary" target="_blank">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          More on GitHub
-        </a>
-      </div>
-    </div>
-  </section>
+          <!-- 交互舞台（DOM 在前以适配移动端吸顶，桌面端固定于右侧列） -->
+          <div class="stage-column">
+            <div class="stage-sticky">
+              <div class="stage-frame" id="stage-frame">
+                <div class="stage-hud-top">
+                  <div class="stage-module">
+                    <span class="stage-pulse" aria-hidden="true"></span>
+                    <span class="stage-filename" id="stage-filename">blockcolc.voxel</span>
+                  </div>
+                  <div class="stage-scrub" aria-hidden="true">
+                    <div class="stage-scrub-fill" id="stage-scrub-fill"></div>
+                  </div>
+                  <span class="stage-telemetry" id="stage-telemetry">45:00 · 建设 0%</span>
+                </div>
 
-  <section class="section" id="blog">
-    <div class="section-inner">
-      <span class="eyebrow">Writing</span>
-      <h2 class="display-lg">Blog Posts</h2>
-      <div class="card-grid">
-        <article class="feature-card">
-          <span class="caption">Jun 2026</span>
-          <h3 class="card-title"><a href="blog/porting-glsl-to-hlsl.html" class="link">Porting a Ray-Traced Black Hole from GLSL to HLSL</a></h3>
-          <p class="body">把 GLSL 着色器移植到 Windows Terminal HLSL——语言差异、API 约束和 Schwarzschild 测地线。</p>
-        </article>
-        <article class="feature-card">
-          <span class="caption">Jun 2026</span>
-          <h3 class="card-title"><a href="blog/building-github-pages.html" class="link">How I Built This Site with GitHub Pages</a></h3>
-          <p class="body">从零开始搭建一个 GitHub Pages 个人主页的完整过程：域名、HTTPS、Design System。</p>
-        </article>
-      </div>
-      <div class="section-cta">
-        <a href="blog/" class="button-secondary">View All Posts</a>
-      </div>
-    </div>
-  </section>
+                <div class="stage-viewport" id="stage-viewport">
+                  <canvas class="stage-canvas" id="stage-canvas" aria-label="随滚动切换的项目交互演示画布"></canvas>
+                  <canvas class="stage-gl" id="stage-gl" aria-hidden="true"></canvas>
+                  <div class="stage-vignette" aria-hidden="true"></div>
+                </div>
 
-  <section class="section" id="contact">
-    <div class="section-inner">
-      <span class="eyebrow">Contact</span>
-      <h2 class="display-lg">Get In Touch</h2>
-      <p class="body-lg contact-desc">
-        Open to new opportunities and collaborations. Drop me a message.
-      </p>
-      <div class="hero-actions">
-        <a href="mailto:dieightai@agent.qq.com" class="button-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Email
-        </a>
-        <a href="https://github.com/Dieight" class="button-secondary" target="_blank">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
+                <div class="stage-hud-bottom">
+                  <span class="stage-hint" id="stage-hint">向下滑动逐层堆叠方块 · 支持交互</span>
+                  <div class="stage-controls">
+                    <button type="button" class="stage-action-btn" id="stage-action-btn">+1 专注轮</button>
+                    <a href="https://github.com/Dieight/blockcolc/releases" class="stage-open-btn" id="stage-open-btn" target="_blank" rel="noopener noreferrer">查看项目 ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 舞台下方章节切换条 -->
+              <div class="stage-tabs" role="tablist" aria-label="作品章节快速切换">
+                <button type="button" class="stage-tab is-active" data-goto="0"><span>01</span> 方块钟</button>
+                <button type="button" class="stage-tab" data-goto="1"><span>02</span> 黑洞星</button>
+                <button type="button" class="stage-tab" data-goto="2"><span>03</span> 终端黑洞</button>
+                <button type="button" class="stage-tab" data-goto="3"><span>04</span> 德州扑克</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 左侧叙事章节流 -->
+          <div class="chapters-column">
+
+            <!-- Chapter 01: Blockcolc / 方块钟 -->
+            <article class="story-chapter is-active" id="chapter-blockcolc" data-chapter="0">
+              <div class="chapter-card">
+                <div class="chapter-meta">
+                  <span class="chapter-index">01 / 04</span>
+                  <span class="chapter-kind">本地优先 · 跨端专注应用</span>
+                </div>
+                <h2 class="chapter-title">Blockcolc · 方块钟</h2>
+                <p class="chapter-subtitle">把漫长的学习与开发任务拆成专注轮次，每熬过一轮，你的 3D 体素海岛聚落便拔地而起。</p>
+                <p class="chapter-body">
+                  使用 React + TypeScript + Capacitor 打造的 Android &amp; Web 双端专注计时器。内置海洋小岛与林边聚落等 3D 体素环境、蓝图结构解析与马拉松专注结算；全部数据保存在本地浏览器 / 设备中，支持 JSON 一键备份与恢复。
+                </p>
+                <ul class="chapter-highlights">
+                  <li><strong>专注即建造</strong>：随滚动观察体素高塔逐层落位，支持在舞台点击「+1 专注轮」即时加盖</li>
+                  <li><strong>海岛与聚落</strong>：主岛地形、卫星群岛与四色海面，按世界种子生成沉浸式专注景观</li>
+                  <li><strong>完全离线</strong>：无账号强制登录，IndexedDB 持久化与完整统计面板</li>
+                </ul>
+                <div class="tags">
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Capacitor</span>
+                  <span>Voxel 3D</span>
+                  <span>Android</span>
+                </div>
+                <div class="chapter-actions">
+                  <a href="https://github.com/Dieight/blockcolc/releases" class="button-primary" target="_blank" rel="noopener noreferrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>下载 APK</span>
+                  </a>
+                  <a href="https://github.com/Dieight/blockcolc" class="button-secondary" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub 仓库</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Chapter 02: Black-Hole-Star -->
+            <article class="story-chapter" id="chapter-blackhole" data-chapter="1">
+              <div class="chapter-card">
+                <div class="chapter-meta">
+                  <span class="chapter-index">02 / 04</span>
+                  <span class="chapter-kind">WebGL2 · 实时天体物理渲染</span>
+                </div>
+                <h2 class="chapter-title">Black-Hole-Star · 气体包裹的黑洞</h2>
+                <p class="chapter-subtitle">在浏览器里实时复刻 2026 年 <em>Nature</em> 报道的宇宙黎明黑洞 MoM-BH*-1（z = 7.7569）。</p>
+                <p class="chapter-body">
+                  单文件、零依赖的 WebGL2 相对论光线追踪渲染器。逐像素数值积分 Schwarzschild 零测地线，叠加 Shakura–Sunyaev 温度轮廓、多普勒相对论束流吸积盘，以及让 JWST 观测到「小红点（LRD）」奇特红化能谱的致密无尘埃气体包层。
+                </p>
+                <div class="badges">
+                  <img src="https://img.shields.io/github/stars/Dieight/black-hole-star?style=flat-square&label=Stars&color=ff7a3c" alt="Black-Hole-Star GitHub Stars" loading="lazy">
+                  <img src="https://img.shields.io/github/license/Dieight/black-hole-star?style=flat-square&label=License&color=ff7a3c" alt="Black-Hole-Star License" loading="lazy">
+                </div>
+                <ul class="chapter-highlights">
+                  <li><strong>真实 WebGL2 舞台</strong>：此刻舞台里正在运行实时光线追踪——向下滚动拉近镜头，也可直接拖拽旋转</li>
+                  <li><strong>气体红化包层</strong>：Compton 厚湍流介质对短波更强消光，模拟无尘埃冷光球层包裹效应</li>
+                  <li><strong>完整实验台</strong>：全屏版支持 3 组预设、物理效应开关与 HDR Bloom 后处理</li>
+                </ul>
+                <div class="tags">
+                  <span>WebGL2</span>
+                  <span>GLSL</span>
+                  <span>Ray Tracing</span>
+                  <span>广义相对论</span>
+                </div>
+                <div class="chapter-actions">
+                  <a href="blackhole/index.html" class="button-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>进入全屏实时渲染器</span>
+                  </a>
+                  <a href="https://github.com/Dieight/black-hole-star" class="button-secondary" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub 仓库</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Chapter 03: Ghostty Blackhole for Windows -->
+            <article class="story-chapter" id="chapter-ghostty" data-chapter="2">
+              <div class="chapter-card">
+                <div class="chapter-meta">
+                  <span class="chapter-index">03 / 04</span>
+                  <span class="chapter-kind">HLSL · 终端像素着色器移植</span>
+                </div>
+                <h2 class="chapter-title">Ghostty Blackhole for Windows</h2>
+                <p class="chapter-subtitle">把 591 行 GLSL 黑洞着色器移植到 Windows Terminal，让你的命令行本身成为被引力弯曲的星空。</p>
+                <p class="chapter-body">
+                  原版 <code>ghostty-blackhole</code> 只运行在 macOS/Linux 的 Ghostty 终端。我逐行翻译了向量函数、语义绑定与积分细节，绕开 Windows Terminal 缺失部分 Uniform 管道的限制，在 DirectX HLSL 上完整重现引力透镜、光子环、吸积盘与番茄钟黑洞演化。
+                </p>
+                <div class="badges">
+                  <img src="https://img.shields.io/github/stars/Dieight/ghostty-blackhole-for-windows?style=flat-square&label=Stars&color=818cf8" alt="Ghostty Blackhole GitHub Stars" loading="lazy">
+                  <img src="https://img.shields.io/github/license/Dieight/ghostty-blackhole-for-windows?style=flat-square&label=License&color=818cf8" alt="Ghostty Blackhole License" loading="lazy">
+                </div>
+                <ul class="chapter-highlights">
+                  <li><strong>实时字符透镜</strong>：滑动放大黑洞视界，把鼠标移入舞台即可拖拽引力透镜中心弯曲终端代码</li>
+                  <li><strong>跨 API 工程取舍</strong>：用着色器运行时间 <code>Time</code> 等价替代 <code>iDate.w</code>，保留核心番茄钟视觉反馈</li>
+                  <li><strong>开箱即用</strong>：在 Windows Terminal <code>settings.json</code> 指定路径即可开启特效</li>
+                </ul>
+                <div class="tags">
+                  <span>HLSL</span>
+                  <span>GLSL</span>
+                  <span>Windows Terminal</span>
+                  <span>Pixel Shader</span>
+                </div>
+                <div class="chapter-actions">
+                  <a href="blog/porting-glsl-to-hlsl.html" class="button-primary">
+                    <span>阅读移植踩坑全记录</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                  <a href="https://github.com/Dieight/ghostty-blackhole-for-windows" class="button-secondary" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub 仓库</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Chapter 04: dsh-token-poker -->
+            <article class="story-chapter" id="chapter-poker" data-chapter="3">
+              <div class="chapter-card">
+                <div class="chapter-meta">
+                  <span class="chapter-index">04 / 04</span>
+                  <span class="chapter-kind">AI Agent 插件 · React 18 &amp; RPC</span>
+                </div>
+                <h2 class="chapter-title">dsh-token-poker</h2>
+                <p class="chapter-subtitle">DeepSeek Harness 插件：让大模型 Agent 陪你打一场虚拟筹码德州扑克。</p>
+                <p class="chapter-body">
+                  <code>token-poker</code> 的 DeepSeek Harness 移植版。完整重构了依赖注入版牌局引擎、Host 侧 HTTP/RPC 通道、React 18 深浅主题自适应牌桌以及 DSH 设置页面板。接入本地配置的 LLM 供应商作为 AI 对手，并在超时或离线时自动回退至启发式策略。
+                </p>
+                <div class="badges">
+                  <img src="https://img.shields.io/npm/v/dsh-token-poker?style=flat-square&label=npm&color=10b981" alt="dsh-token-poker npm 版本" loading="lazy">
+                  <img src="https://img.shields.io/npm/l/dsh-token-poker?style=flat-square&label=License&color=10b981" alt="dsh-token-poker License" loading="lazy">
+                </div>
+                <ul class="chapter-highlights">
+                  <li><strong>滚动推进牌局</strong>：跟随页面滑动从翻牌前（Pre-Flop）一路演进到河牌摊牌，点「再发一手」随机开局</li>
+                  <li><strong>动态模型切换</strong>：在设置页实时选择供应商、模型、温度与会话隔离，无需重启生效</li>
+                  <li><strong>扎实工程覆盖</strong>：86 项自动化测试覆盖牌型评估、底池分池、RPC 通信与前端渲染</li>
+                </ul>
+                <div class="tags">
+                  <span>DSH Plugin</span>
+                  <span>TypeScript</span>
+                  <span>React 18</span>
+                  <span>LLM Agent</span>
+                </div>
+                <div class="chapter-actions">
+                  <a href="https://github.com/Dieight/dsh-token-poker" class="button-primary" target="_blank" rel="noopener noreferrer">
+                    <span>查看 GitHub 仓库</span>
+                  </a>
+                  <a href="https://www.npmjs.com/package/dsh-token-poker" class="button-secondary" target="_blank" rel="noopener noreferrer">
+                    <span>npm 包主页</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- 05 · 技术栈 -->
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 · Tech Stack</span>
+          <h2 class="display-lg">日常打交道的技术栈</h2>
+          <p class="body-lg section-lead">从前端工程与移动打包，到底层 GPU 着色器与本地优先数据流。</p>
+        </div>
+
+        <div class="card-grid skills-grid">
+          <div class="feature-card reveal">
+            <h3 class="card-title">TypeScript / React</h3>
+            <p class="body">跨平台应用与插件前端架构：组件抽象、状态机设计、RPC 通信协议与 monorepo 工程化。</p>
+            <div class="tags"><span>React 18</span><span>TypeScript</span><span>pnpm</span><span>Vitest</span></div>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="card-title">GPU 着色器编程</h3>
+            <p class="body">面向终端与浏览器的像素着色器开发——GLSL、HLSL 跨平台移植与多 Pass 后处理管线。</p>
+            <div class="tags"><span>GLSL</span><span>HLSL</span><span>WebGL2</span><span>Windows Terminal</span></div>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="card-title">实时物理渲染</h3>
+            <p class="body">屏幕空间近似模拟真实物理现象——测地线数值积分、光线步进体积云与 ACES 色调映射。</p>
+            <div class="tags"><span>Ray Tracing</span><span>Schwarzschild</span><span>Bloom / HDR</span></div>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="card-title">Android / Capacitor</h3>
+            <p class="body">将现代 Web 应用打磨成流畅的原生移动体验——WebView 容器调优、手势适配与 APK 构建发布。</p>
+            <div class="tags"><span>Android</span><span>Capacitor</span><span>APK Build</span></div>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="card-title">3D 体素与模型</h3>
+            <p class="body">结构化三维内容解析与地形渲染——体素聚落、蓝图文件格式、LOD 分层与资源包系统。</p>
+            <div class="tags"><span>Voxel</span><span>Litematic</span><span>LOD</span><span>Resource Packs</span></div>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="card-title">本地优先与 Agent 生态</h3>
+            <p class="body">离线可用数据架构与 AI 插件研发——浏览器持久化存储、JSON 备份、LLM 路由与工具调用。</p>
+            <div class="tags"><span>IndexedDB</span><span>Local-First</span><span>DSH</span><span>LLM</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · 技术博客 -->
+    <section class="section" id="blog">
+      <div class="section-inner">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">06 · Writing</span>
+            <h2 class="display-lg">技术笔记与复盘</h2>
+          </div>
+          <a href="blog/" class="button-secondary">查看全部文章 →</a>
+        </div>
+
+        <div class="blog-list reveal">
+          <article class="blog-row">
+            <div class="blog-row-meta">
+              <time class="caption blog-date" datetime="2026-06">2026 · 06</time>
+              <span class="caption blog-read">约 6 分钟</span>
+            </div>
+            <div class="blog-row-content">
+              <h3 class="card-title">
+                <a href="blog/porting-glsl-to-hlsl.html" class="link">Porting a Ray-Traced Black Hole from GLSL to HLSL</a>
+              </h3>
+              <p class="body">怎么把一个 591 行的 GLSL 射线追踪黑洞着色器移植到 Windows Terminal 的 HLSL 接口——语法翻译、平台 Uniform 缺失应对，以及 Schwarzschild 测地线数值精度细节。</p>
+              <div class="tags"><span>HLSL</span><span>GLSL</span><span>Shader</span><span>Windows Terminal</span></div>
+            </div>
+          </article>
+
+          <article class="blog-row">
+            <div class="blog-row-meta">
+              <time class="caption blog-date" datetime="2026-06">2026 · 06</time>
+              <span class="caption blog-read">约 4 分钟</span>
+            </div>
+            <div class="blog-row-content">
+              <h3 class="card-title">
+                <a href="blog/building-github-pages.html" class="link">How I Built This Site with GitHub Pages</a>
+              </h3>
+              <p class="body">从零开始搭建一个零依赖 GitHub Pages 个人主页的完整记录：仓库配置、HTTPS、自动部署，以及如何用 DESIGN.md 令牌统一整站视觉语言。</p>
+              <div class="tags"><span>GitHub Pages</span><span>Static Site</span><span>Design System</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · 联系与合作 -->
+    <section class="section section-contact" id="contact">
+      <div class="section-inner">
+        <div class="cta-banner reveal">
+          <div class="cta-banner-copy">
+            <span class="eyebrow">Contact</span>
+            <h2 class="display-lg">一起聊点有意思的东西</h2>
+            <p class="body-lg contact-desc">
+              欢迎交流图形学与 Shader 实验、本地优先效率工具，或是开源项目与合作机会。
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="mailto:dieightai@agent.qq.com" class="button-primary button-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>发送邮件</span>
+            </a>
+            <button type="button" class="button-secondary button-lg" id="copy-email-btn" data-email="dieightai@agent.qq.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copy-email-label">复制邮箱</span>
+            </button>
+            <a href="https://github.com/Dieight" class="button-secondary button-lg" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-brand">Dieight</div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#blog">Blog</a>
+      <a href="/" class="footer-brand">Dieight</a>
+      <nav aria-label="页脚导航">
+        <a href="#hero">简介</a>
+        <a href="#showcase">作品</a>
+        <a href="#skills">技术栈</a>
+        <a href="/blog/">博客</a>
+        <a href="/blackhole/">黑洞 Demo</a>
+        <a href="/rss.xml">RSS</a>
       </nav>
       <span class="caption">&copy; 2026 Dieight</span>
     </div>

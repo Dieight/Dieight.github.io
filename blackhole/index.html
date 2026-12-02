@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>MoM-BH*-1 · 气体包裹的黑洞 · 交互式相对论渲染</title>
+<meta name="description" content="基于 Naidu et al. 2026 (Nature) 报道的宇宙黎明黑洞 MoM-BH*-1 交互式 WebGL2 相对论光线追踪渲染器。">
+<meta property="og:title" content="MoM-BH*-1 · 气体包裹的黑洞 · 实时相对论渲染">
+<meta property="og:description" content="Schwarzschild 零测地线、相对论束流吸积盘与 Compton 厚气体红化包层，WebGL2 单文件实时渲染。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dieight.github.io/blackhole/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
   :root {
     --accent: #ff7a3c;
@@ -23,16 +29,33 @@
   }
 
   #title {
-    top: 16px; left: 16px; padding: 12px 18px; max-width: 430px; user-select: none;
+    top: 16px; left: 16px; padding: 12px 16px; max-width: 420px; user-select: none; z-index: 20;
   }
-  #title h1 { font-size: 17px; font-weight: 700; color: #ffd9c0; letter-spacing: 1px; }
+  .title-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .home-link {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #ffb68a;
+    text-decoration: none; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(255, 140, 80, 0.3); background: rgba(255, 122, 60, 0.08);
+    transition: background .15s, border-color .15s;
+  }
+  .home-link:hover { background: rgba(255, 122, 60, 0.22); border-color: var(--accent); }
+  #title h1 { font-size: 16.5px; font-weight: 700; color: #ffd9c0; letter-spacing: 0.5px; }
   #title h1 em { color: var(--accent); font-style: normal; }
   #title p { font-size: 11.5px; color: #9aa2b5; margin-top: 4px; line-height: 1.55; }
 
-  #ctrl {
-    top: 16px; right: 16px; width: 266px; padding: 12px 14px; max-height: calc(100vh - 32px);
-    overflow-y: auto; overflow-x: hidden; font-size: 12px;
+  #btnCtrl {
+    position: fixed; top: 16px; right: 16px; z-index: 30;
+    padding: 6px 12px; font-size: 11.5px; color: #ffd9c0;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); cursor: pointer;
   }
+  #btnCtrl:hover { border-color: var(--accent); background: rgba(255, 122, 60, 0.18); }
+
+  #ctrl {
+    top: 56px; right: 16px; width: 266px; padding: 12px 14px; max-height: calc(100vh - 122px);
+    overflow-y: auto; overflow-x: hidden; font-size: 12px; z-index: 25;
+  }
+  #ctrl.collapsed { display: none; }
   #ctrl::-webkit-scrollbar { width: 5px; }
   #ctrl::-webkit-scrollbar-thumb { background: rgba(255,140,80,.35); border-radius: 3px; }
   #ctrl h2 { font-size: 12.5px; color: #ffd9c0; margin: 10px 0 6px; letter-spacing: 2px;
@@ -72,16 +95,28 @@
 
   #err { position: fixed; inset: auto 16px 16px 16px; background: rgba(120,10,10,.9); color: #fff;
     padding: 10px; border-radius: 8px; font: 12px monospace; white-space: pre-wrap; display: none; z-index: 99; }
-  @media (max-width: 900px) { #ctrl { width: 224px; } #info { width: calc(100vw - 32px); } }
+  @media (max-width: 900px) {
+    #title { max-width: calc(100vw - 126px); padding: 10px 12px; }
+    #title h1 { font-size: 14px; }
+    #title p { display: none; }
+    #ctrl { width: min(260px, calc(100vw - 32px)); max-height: calc(100vh - 126px); }
+    #info { width: calc(100vw - 32px); z-index: 28; }
+    #hint { display: none; }
+  }
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 
 <div id="title" class="panel">
+  <div class="title-top">
+    <a href="../" class="home-link">&larr; 返回主页</a>
+  </div>
   <h1>MoM-<em>BH*</em>-1 · 气体包裹的黑洞</h1>
-  <p>宇宙黎明 z = 7.7569（大爆炸后约 6.6 亿年）——被致密无尘埃气体包层 reddened 的超大质量黑洞。基于广义相对论光线追踪实时渲染。</p>
+  <p>宇宙黎明 z = 7.7569（大爆炸后约 6.6 亿年）——被致密无尘埃气体包层红化的超大质量黑洞。基于广义相对论光线追踪实时渲染。</p>
 </div>
+
+<button id="btnCtrl" type="button" aria-expanded="true" aria-controls="ctrl">收起控制</button>
 
 <div id="ctrl" class="panel">
   <h2>场 景 预 设</h2>
@@ -90,9 +125,9 @@
   <button class="preset" data-p="lens">🕳️ 纯引力 · 爱因斯坦环</button>
 
   <h2>吸 积 盘</h2>
-  <div class="row"><label>峰值温度</label><input type="range" id="sT" min="2000" max="12000" step="100" value="5800"><output id="oT"></output></div>
+  <div class="row"><label>峰值温度</label><input type="range" id="sT" min="0" max="12000" step="100" value="5800"><output id="oT"></output></div>
   <div class="row"><label>外半径 r/rs</label><input type="range" id="sRout" min="6" max="18" step="0.5" value="12"><output id="oRout"></output></div>
-  <div class="row"><label>亮度</label><input type="range" id="sDiskB" min="0.2" max="3" step="0.05" value="1.0"><output id="oDiskB"></output></div>
+  <div class="row"><label>亮度</label><input type="range" id="sDiskB" min="0" max="3" step="0.05" value="1.0"><output id="oDiskB"></output></div>
 
   <h2>致密气体包层</h2>
   <div class="row"><label>气体密度</label><input type="range" id="sEnv" min="0" max="2.5" step="0.02" value="1.0"><output id="oEnv"></output></div>
@@ -133,7 +168,7 @@
   <b>Balmer 突破</b> 强度 7.7（远超无尘埃恒星族群理论上限 ≈ 3），Hβ/Hγ 深吸收叠加宽发射（FWHM ≈ 3000 km/s），意味着大量 n=2 氢原子与极端气体密度<br>
   <b>X 射线/远红外弱</b>：致密包层屏蔽了高能辐射；点源尺度 &lt; 100 pc<br>
   <b>宿主</b> 暗弱矮星系（M<sub>*</sub> &lt; 10⁸·⁵ M<sub>☉</sub>），60 kpc 外有 10⁹·⁵ M<sub>☉</sub> 伴星系，约 1 亿年后并合——二者叠加即是"小红点"（LRD）的 V 形能谱<br>
-  <div class="src">渲染物理：史瓦西度规零测地线积分（光子球 1.5 r<sub>s</sub>、阴影、爱因斯坦环）· Shakura–Sunyaev 薄盘 T ∝ r<sup>−3/4</sup> 黑体谱 · 相对论束流 I<sub>obs</sub> = g⁴I<sub>em</sub> 与开普勒轨道 β = √(M/(r−2M)) · 体积渲染的湍流气体包层（红化 σ<sub>λ</sub> 随波长递减；外壳加权近似冷光球层）<br>来源：Naidu et al., "A gas-enshrouded and gas-reddened black hole at cosmic dawn", Nature 656, 329 (2026) · <a href="https://doi.org/10.1038/s41586-026-10846-4" target="_blank">doi:10.1038/s41586-026-10846-4</a> · 包层几何参考 Kido et al. 2025 (arXiv:2507.07190) 等超爱丁顿建模</div>
+  <div class="src">渲染物理：史瓦西度规零测地线积分（光子球 1.5 r<sub>s</sub>、阴影、爱因斯坦环）· Shakura–Sunyaev 薄盘 T ∝ r<sup>−3/4</sup> 黑体谱 · 相对论束流 I<sub>obs</sub> = g⁴I<sub>em</sub> 与开普勒轨道 β = √(M/(r−2M)) · 体积渲染的湍流气体包层（红化 σ<sub>λ</sub> 随波长递减；外壳加权近似冷光球层）<br>来源：Naidu et al., "A gas-enshrouded and gas-reddened black hole at cosmic dawn", Nature 656, 329 (2026) · <a href="https://doi.org/10.1038/s41586-026-10846-4" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-026-10846-4</a> · 包层几何参考 Kido et al. 2025 (arXiv:2507.07190) 等超爱丁顿建模</div>
 </div>
 
 <div id="err"></div>
@@ -380,14 +415,14 @@ void main(){
 
     // ---- 盘大气: 喇叭形薄层软辉光 (h/r ≈ 0.16) → 盘有体积感, 透镜像柔化 ----
     if (uDiskT > 1.0){
-      float rd = length(pos.xz);
-      if (rd > DISK_IN*0.85 && rd < uDiskOut + 2.5){
-        float hh = 0.16*rd;
+      float rCyl = length(pos.xz);
+      if (rCyl > DISK_IN*0.85 && rCyl < uDiskOut + 2.5){
+        float hh = 0.16*rCyl;
         float ya = abs(pos.y);
         if (ya < 3.0*hh){
           float vd = exp(-(ya*ya)/(hh*hh))
-                   * smoothstep(DISK_IN*0.85, DISK_IN + 0.6, rd)
-                   * smoothstep(uDiskOut + 2.5, uDiskOut - 0.5, rd);
+                   * smoothstep(DISK_IN*0.85, DISK_IN + 0.6, rCyl)
+                   * smoothstep(uDiskOut + 2.5, uDiskOut - 0.5, rCyl);
           float opg;
           vec3 gc = diskShade(pos, normalize(dir), opg);
           float k = vd * dt;
@@ -436,20 +471,22 @@ void main(){
    ============================================================ */
 const FS_BRIGHT = `#version 300 es
 precision highp float;
-uniform sampler2D uTex; uniform vec2 uTexel;
+uniform sampler2D uTex; uniform vec2 uRes;
 out vec4 o;
 void main(){
-  vec3 c = vec3(0.0);
-  c += texture(uTex, gl_FragCoord.xy*uTexel*4.0).rgb;
-  o = vec4(max(c - 1.05, 0.0), 1.0);
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec3 c = texture(uTex, uv).rgb;
+  float lum = max(c.r, max(c.g, c.b));
+  float contrib = max(lum - 1.0, 0.0) / max(lum, 1e-4);
+  o = vec4(c * contrib, 1.0);
 }`;
 
 const FS_BLUR = `#version 300 es
 precision highp float;
-uniform sampler2D uTex; uniform vec2 uDir;
+uniform sampler2D uTex; uniform vec2 uRes; uniform vec2 uDir;
 out vec4 o;
 void main(){
-  vec2 uv = gl_FragCoord.xy;
+  vec2 uv = gl_FragCoord.xy / uRes;
   vec3 c = texture(uTex, uv).rgb * 0.227027;
   c += (texture(uTex, uv + uDir*1.3846).rgb + texture(uTex, uv - uDir*1.3846).rgb) * 0.316216;
   c += (texture(uTex, uv + uDir*3.2308).rgb + texture(uTex, uv - uDir*3.2308).rgb) * 0.070270;
@@ -498,6 +535,12 @@ function makeTarget(w, h, filter){
   return { tex, fbo, w, h };
 }
 
+function deleteTarget(t){
+  if (!t) return;
+  gl.deleteFramebuffer(t.fbo);
+  gl.deleteTexture(t.tex);
+}
+
 /* ---------- 状态 ---------- */
 const S = {
   yaw: 0.9, pitch: 0.34, dist: 38,
@@ -518,6 +561,18 @@ const progBlur = program(VS_QUAD, FS_BLUR, "blur");
 const progComp = program(VS_QUAD, FS_COMP, "comp");
 const U = (p, n) => gl.getUniformLocation(p, n);
 
+const uScene = {
+  uRes: U(progScene,"uRes"), uTime: U(progScene,"uTime"), uYaw: U(progScene,"uYaw"),
+  uPitch: U(progScene,"uPitch"), uDist: U(progScene,"uDist"), uFov: U(progScene,"uFov"),
+  uSteps: U(progScene,"uSteps"), uDiskT: U(progScene,"uDiskT"), uDiskOut: U(progScene,"uDiskOut"),
+  uDiskB: U(progScene,"uDiskB"), uEnv: U(progScene,"uEnv"), uEnvR: U(progScene,"uEnvR"),
+  uRed: U(progScene,"uRed"), uLens: U(progScene,"uLens"), uDopp: U(progScene,"uDopp"),
+  uGrav: U(progScene,"uGrav"), uTurb: U(progScene,"uTurb"),
+};
+const uBright = { uTex: U(progBright,"uTex"), uRes: U(progBright,"uRes") };
+const uBlur   = { uTex: U(progBlur,"uTex"), uRes: U(progBlur,"uRes"), uDir: U(progBlur,"uDir") };
+const uComp   = { uScene: U(progComp,"uScene"), uBloom: U(progComp,"uBloom"), uRes: U(progComp,"uRes"), uExposure: U(progComp,"uExposure"), uBloomK: U(progComp,"uBloomK") };
+
 let sceneT = null, bloomA = null, bloomB = null;
 
 function resize(){
@@ -526,6 +581,7 @@ function resize(){
   const h = Math.max(2, Math.round(canvas.clientHeight * dpr * S.resScale));
   if (canvas.width === w && canvas.height === h && sceneT) return;
   canvas.width = w; canvas.height = h;
+  deleteTarget(sceneT); deleteTarget(bloomA); deleteTarget(bloomB);
   sceneT = makeTarget(w, h, gl.LINEAR);
   const bw = Math.max(2, w >> 2), bh = Math.max(2, h >> 2);
   bloomA = makeTarget(bw, bh, gl.LINEAR);
@@ -568,7 +624,8 @@ function bind(id, out, key, fmt, scale){
   };
   el.addEventListener("input", upd); upd();
 }
-bind("sT","oT","diskT", v=>(v/1000).toFixed(1)+"kK");
+const fmtDiskT = v => v <= 0 ? "关闭" : (v/1000).toFixed(1)+"kK";
+bind("sT","oT","diskT", fmtDiskT);
 bind("sRout","oRout","diskOut", v=>v.toFixed(1));
 bind("sDiskB","oDiskB","diskB", v=>v.toFixed(2));
 bind("sEnv","oEnv","env", v=>v.toFixed(2));
@@ -600,12 +657,12 @@ document.querySelectorAll("[data-q]").forEach(el => {
 const PRESETS = {
   paper: { diskT:5800, diskOut:12, diskB:1.0, env:1.0, envR:30, red:1.25, exposure:1.0 },
   disk:  { diskT:7800, diskOut:14, diskB:1.0, env:0.0, envR:40, red:0.0, exposure:0.72 },
-  lens:  { diskT:1, diskOut:8, diskB:0.0, env:0.0, envR:10, red:0.0, exposure:1.7 },
+  lens:  { diskT:0, diskOut:8, diskB:0.0, env:0.0, envR:10, red:0.0, exposure:1.7 },
 };
 document.querySelectorAll(".preset").forEach(btn => {
   btn.addEventListener("click", () => {
     Object.assign(S, PRESETS[btn.dataset.p]);
-    const map = { sT:["diskT",v=>(v/1000).toFixed(1)+"kK",0], sRout:["diskOut",v=>v.toFixed(1),0], sDiskB:["diskB",v=>v.toFixed(2),0],
+    const map = { sT:["diskT",fmtDiskT,0], sRout:["diskOut",v=>v.toFixed(1),0], sDiskB:["diskB",v=>v.toFixed(2),0],
                   sEnv:["env",v=>v.toFixed(2),0], sEnvR:["envR",v=>v.toFixed(0),0], sRed:["red",v=>v.toFixed(2),0],
                   sExp:["exposure",v=>v.toFixed(2),0] };
     for (const id in map){
@@ -618,6 +675,16 @@ document.querySelectorAll(".preset").forEach(btn => {
 
 document.getElementById("btnInfo").addEventListener("click", () =>
   document.getElementById("info").classList.toggle("show"));
+
+const ctrlPanel = document.getElementById("ctrl");
+const btnCtrl = document.getElementById("btnCtrl");
+function setCtrlOpen(open){
+  ctrlPanel.classList.toggle("collapsed", !open);
+  btnCtrl.setAttribute("aria-expanded", String(open));
+  btnCtrl.textContent = open ? "收起控制" : "展开控制";
+}
+btnCtrl.addEventListener("click", () => setCtrlOpen(ctrlPanel.classList.contains("collapsed")));
+if (window.innerWidth <= 900) setCtrlOpen(false);
 
 // URL hash 触发预设: #paper / #disk / #lens
 if (location.hash.length > 1){
@@ -650,46 +717,47 @@ function frame(now){
   // Pass 1: 相对论场景 → 浮点纹理
   gl.bindFramebuffer(gl.FRAMEBUFFER, sceneT.fbo);
   gl.useProgram(progScene);
-  gl.uniform2f(U(progScene,"uRes"), sceneT.w, sceneT.h);
-  gl.uniform1f(U(progScene,"uTime"), S.time);
-  gl.uniform1f(U(progScene,"uYaw"), S.yaw);
-  gl.uniform1f(U(progScene,"uPitch"), S.pitch);
-  gl.uniform1f(U(progScene,"uDist"), S.dist);
-  gl.uniform1f(U(progScene,"uFov"), S.fov);
-  gl.uniform1i(U(progScene,"uSteps"), S.steps);
-  gl.uniform1f(U(progScene,"uDiskT"), S.diskT);
-  gl.uniform1f(U(progScene,"uDiskOut"), S.diskOut);
-  gl.uniform1f(U(progScene,"uDiskB"), S.diskB);
-  gl.uniform1f(U(progScene,"uEnv"), S.env);
-  gl.uniform1f(U(progScene,"uEnvR"), S.envR);
-  gl.uniform1f(U(progScene,"uRed"), S.red);
-  gl.uniform1f(U(progScene,"uLens"), S.lens);
-  gl.uniform1f(U(progScene,"uDopp"), S.dopp);
-  gl.uniform1f(U(progScene,"uGrav"), S.grav);
-  gl.uniform1f(U(progScene,"uTurb"), S.turb);
+  gl.uniform2f(uScene.uRes, sceneT.w, sceneT.h);
+  gl.uniform1f(uScene.uTime, S.time);
+  gl.uniform1f(uScene.uYaw, S.yaw);
+  gl.uniform1f(uScene.uPitch, S.pitch);
+  gl.uniform1f(uScene.uDist, S.dist);
+  gl.uniform1f(uScene.uFov, S.fov);
+  gl.uniform1i(uScene.uSteps, S.steps);
+  gl.uniform1f(uScene.uDiskT, S.diskT);
+  gl.uniform1f(uScene.uDiskOut, S.diskOut);
+  gl.uniform1f(uScene.uDiskB, S.diskB);
+  gl.uniform1f(uScene.uEnv, S.env);
+  gl.uniform1f(uScene.uEnvR, S.envR);
+  gl.uniform1f(uScene.uRed, S.red);
+  gl.uniform1f(uScene.uLens, S.lens);
+  gl.uniform1f(uScene.uDopp, S.dopp);
+  gl.uniform1f(uScene.uGrav, S.grav);
+  gl.uniform1f(uScene.uTurb, S.turb);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-  // Pass 2-4: bloom
+  // Pass 2-4: HDR Bloom（修复归一化 UV）
   if (S.bloomOn && S.bloomK > 0.01){
     gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fbo);
     gl.viewport(0, 0, bloomA.w, bloomA.h);
     gl.useProgram(progBright);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, sceneT.tex);
-    gl.uniform1i(U(progBright,"uTex"), 0);
-    gl.uniform2f(U(progBright,"uTexel"), 1/sceneT.w, 1/sceneT.h);
+    gl.uniform1i(uBright.uTex, 0);
+    gl.uniform2f(uBright.uRes, bloomA.w, bloomA.h);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.useProgram(progBlur);
-    gl.uniform1i(U(progBlur,"uTex"), 0);
+    gl.uniform1i(uBlur.uTex, 0);
+    gl.uniform2f(uBlur.uRes, bloomA.w, bloomA.h);
     for (let i = 0; i < 2; i++){
       gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fbo);
       gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
-      gl.uniform2f(U(progBlur,"uDir"), (i+1)*1.2/bloomA.w, 0);
+      gl.uniform2f(uBlur.uDir, (i+1)*1.2/bloomA.w, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fbo);
       gl.bindTexture(gl.TEXTURE_2D, bloomB.tex);
-      gl.uniform2f(U(progBlur,"uDir"), 0, (i+1)*1.2/bloomA.h);
+      gl.uniform2f(uBlur.uDir, 0, (i+1)*1.2/bloomA.h);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   } else {
@@ -704,13 +772,13 @@ function frame(now){
   gl.useProgram(progComp);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, sceneT.tex);
-  gl.uniform1i(U(progComp,"uScene"), 0);
+  gl.uniform1i(uComp.uScene, 0);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
-  gl.uniform1i(U(progComp,"uBloom"), 1);
-  gl.uniform2f(U(progComp,"uRes"), canvas.width, canvas.height);
-  gl.uniform1f(U(progComp,"uExposure"), S.exposure);
-  gl.uniform1f(U(progComp,"uBloomK"), S.bloomOn ? S.bloomK : 0);
+  gl.uniform1i(uComp.uBloom, 1);
+  gl.uniform2f(uComp.uRes, canvas.width, canvas.height);
+  gl.uniform1f(uComp.uExposure, S.exposure);
+  gl.uniform1f(uComp.uBloomK, S.bloomOn ? S.bloomK : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 
   requestAnimationFrame(frame);

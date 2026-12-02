@@ -5,101 +5,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How I Built This Site with GitHub Pages · Dieight</title>
   <meta name="description" content="从零开始搭建 GitHub Pages 个人主页：仓库命名、HTTPS、自动部署，以及用 DESIGN.md 统一视觉风格。">
+  <meta property="og:title" content="How I Built This Site with GitHub Pages · Dieight">
+  <meta property="og:description" content="从零开始搭建 GitHub Pages 个人主页的全流程记录，涵盖仓库配置、HTTPS、自动部署和设计一致性。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dieight.github.io/blog/building-github-pages.html">
+  <meta property="og:image" content="https://github.com/Dieight.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
-  <nav class="top-nav">
-    <a href="/" class="nav-brand">Dieight</a>
-    <ul class="nav-links">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#skills">Skills</a></li>
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/blog/">Blog</a></li>
-    </ul>
-    <a href="/#contact" class="button-primary">Contact</a>
+  <nav class="top-nav" aria-label="主导航">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="/" class="nav-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>Dieight</span>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="/#hero">简介</a></li>
+        <li><a href="/#showcase">作品</a></li>
+        <li><a href="/#skills">技术栈</a></li>
+        <li><a href="/blog/" class="is-active">博客</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="/#contact" class="button-primary nav-cta">联系我</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </nav>
 
-  <article class="post">
-    <header class="post-header">
-      <a href="index.html" class="back-link">&larr; All Posts</a>
-      <span class="caption">June 2026</span>
-      <h1 class="display-md">How I Built This Site with GitHub Pages</h1>
-      <p class="subhead">从买域名到上线——一个全流程记录，涵盖仓库配置、HTTPS 证书、自动部署和设计一致性。</p>
-    </header>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <a href="/#hero" class="mobile-link">简介</a>
+      <a href="/#showcase" class="mobile-link">作品展示</a>
+      <a href="/#skills" class="mobile-link">技术栈</a>
+      <a href="/blog/" class="mobile-link">技术博客</a>
+      <a href="/blackhole/" class="mobile-link">黑洞实时渲染器</a>
+      <a href="/#contact" class="mobile-link mobile-link-accent">联系与合作 →</a>
+    </div>
+  </div>
 
-    <div class="post-body">
-      <section class="post-section">
-        <h2 class="post-h2">Why GitHub Pages</h2>
-        <p>
-          搭建个人主页的理由很简单：你可以在一个免费、自带 HTTPS、能自动部署的地方放静态文件，
-          域名还支持自定义。<strong>GitHub Pages</strong> 正合适——它没有服务器费用，没有带宽限制，
-          跑的是纯粹的 HTML、CSS 和 JavaScript。
-        </p>
-        <p>
-          除此之外，它还有些不那么明显的好处：
-        </p>
-        <ul>
-          <li>每次 <code>git push</code> 自动触发部署，不需要 CI 文件</li>
-          <li>内置 Jekyll 支持，不想用也可以关闭</li>
-          <li>自定义域名 + 强制 HTTPS 开箱即用</li>
-          <li><code>_config.yml</code> 和 <code>CNAME</code> 文件直接控制行为</li>
-        </ul>
-      </section>
+  <main>
+    <article class="post">
+      <header class="post-header">
+        <a href="index.html" class="back-link">&larr; 返回全部文章</a>
+        <div class="post-meta-bar">
+          <time datetime="2026-06">2026 年 6 月</time>
+          <span class="post-meta-sep">·</span>
+          <span>阅读约 4 分钟</span>
+        </div>
+        <h1 class="display-md">How I Built This Site with GitHub Pages</h1>
+        <p class="subhead">从建仓到上线——一个零依赖个人主页的搭建记录，涵盖仓库配置、HTTPS 证书、自动部署与设计一致性。</p>
+        <div class="tags">
+          <span>GitHub Pages</span>
+          <span>Static Site</span>
+          <span>Design System</span>
+        </div>
+      </header>
 
-      <section class="post-section">
-        <h2 class="post-h2">第一步：仓库命名</h2>
-        <p>
-          GitHub Pages 有两种模式：用户主页和项目主页。用户主页要求仓库名必须是
-          <code>&lt;username&gt;.github.io</code>。比如我的用户名是 <code>Dieight</code>，
-          仓库就是 <code>Dieight.github.io</code>。
-        </p>
-        <p>
-          命名对了之后，<code>main</code>（或 <code>master</code>）分支里放什么，
-          <code>https://dieight.github.io</code> 就显示什么。
-        </p>
+      <div class="post-body">
+        <section class="post-section">
+          <h2 class="post-h2">Why GitHub Pages</h2>
+          <p>
+            搭建个人主页的理由很简单：你可以在一个免费、自带 HTTPS、能自动部署的地方放静态文件，
+            以后随时也能绑定自定义域名。<strong>GitHub Pages</strong> 正合适——它没有服务器运维费用，
+            提供每月 100GB 软上限的静态托管流量，跑的是纯粹的 HTML、CSS 和 JavaScript。
+          </p>
+          <p>
+            除此之外，它还有些不那么明显的好处：
+          </p>
+          <ul>
+            <li>每次 <code>git push</code> 自动触发部署，不需要额外写 CI 文件</li>
+            <li>内置 Jekyll 支持，不想用也可以通过 <code>.nojekyll</code> 一键关闭</li>
+            <li>自带 <code>github.io</code> 域名，并支持自定义域名 + 强制 HTTPS</li>
+            <li><code>.nojekyll</code> 和 <code>CNAME</code> 文件直接控制发布行为</li>
+          </ul>
+        </section>
 
-        <div class="code-block">
+        <section class="post-section">
+          <h2 class="post-h2">第一步：仓库命名</h2>
+          <p>
+            GitHub Pages 有两种模式：用户主页和项目主页。用户主页要求仓库名必须是
+            <code>&lt;username&gt;.github.io</code>。比如我的用户名是 <code>Dieight</code>，
+            仓库就是 <code>Dieight.github.io</code>。
+          </p>
+          <p>
+            命名对了之后，<code>main</code>（或 <code>master</code>）分支里放什么，
+            <code>https://dieight.github.io</code> 就显示什么。
+          </p>
+
+          <div class="code-block">
 <pre><code><span class="code-keyword">git</span> init
 <span class="code-keyword">git</span> remote add origin https://github.com/Dieight/Dieight.github.io.git
 <span class="code-keyword">git</span> add .
 <span class="code-keyword">git</span> commit -m <span class="code-string">"initial"</span>
 <span class="code-keyword">git</span> push -u origin main</code></pre>
-        </div>
+          </div>
 
-        <p>
-          推完之后去仓库 <code>Settings &gt; Pages</code>，选 <code>Deploy from a branch</code>、
-          分支 <code>main</code>、目录 <code>/ (root)</code>，点 Save。等一两分钟就能访问了。
-        </p>
-      </section>
+          <p>
+            推完之后去仓库 <code>Settings &gt; Pages</code>，选 <code>Deploy from a branch</code>、
+            分支 <code>main</code>、目录 <code>/ (root)</code>，点 Save。等一两分钟就能访问了。
+          </p>
+        </section>
 
-      <section class="post-section">
-        <h2 class="post-h2">设计：从零到 DESIGN.md</h2>
-        <p>
-          页面本身很简单：一个 HTML、一个 CSS、一个 JS。但最初的版本有个问题——
-          颜色是随手选的，间距没有尺度，渐变和动画用了一堆。看起来很"热闹"，但不专业。
-        </p>
-        <p>
-          这时我发现了 <a href="https://github.com/VoltAgent/awesome-design-md" class="link">awesome-design-md</a>——
-          一个收录了 70+ 个品牌 Design System 的项目。每个品牌都有一份
-          <strong>DESIGN.md</strong>，描述颜色、字体、圆角、间距、组件规格，全部是纯文本令牌。
-        </p>
-        <p>
-          我选择了 <strong>Linear</strong> 的设计语言——接近纯黑的画布（<code>#010102</code>），
-          炭灰色卡片（<code>#0f1011</code>），薰衣草蓝（<code>#5e6ad2</code>）作为唯一的彩色元素。
-          关键约束包括：
-        </p>
-        <ul>
-          <li>无阴影，用表面阶梯 + 发丝边框来建立层次</li>
-          <li>按钮 8px 圆角，卡片 12px，绝不用 pill 形状</li>
-          <li>展示标题负间距（-1.8px / -1.0px），字重 600</li>
-          <li>薰衣草色只用在品牌名、主 CTA 和聚焦环——绝不用于装饰</li>
-        </ul>
+        <section class="post-section">
+          <h2 class="post-h2">设计：从零到 DESIGN.md</h2>
+          <p>
+            页面本身很简单：一个 HTML、一个 CSS、一个 JS。但最初的版本有个问题——
+            颜色是随手选的，间距没有尺度，渐变和动画用了一堆。看起来很"热闹"，但不专业。
+          </p>
+          <p>
+            这时我发现了 <a href="https://github.com/VoltAgent/awesome-design-md" class="link" target="_blank" rel="noopener noreferrer">awesome-design-md</a>——
+            一个收录了 70+ 个品牌 Design System 的项目。每个品牌都有一份
+            <strong>DESIGN.md</strong>，描述颜色、字体、圆角、间距、组件规格，全部是纯文本令牌。
+          </p>
+          <p>
+            我选择了 <strong>Linear</strong> 的设计语言——接近纯黑的画布（<code>#010102</code>），
+            炭灰色卡片（<code>#0f1011</code>），薰衣草蓝（<code>#5e6ad2</code>）作为默认核心强调色。
+            关键约束包括：
+          </p>
+          <ul>
+            <li>克制阴影，用表面阶梯 + 1px 发丝边框来建立层次</li>
+            <li>按钮 8px 圆角，卡片 12px，视觉语言统一利落</li>
+            <li>展示标题收紧字距，字重 600，正文保持清晰可读</li>
+            <li>品牌强调色只用在关键聚焦环、主 CTA 和进度提示上</li>
+          </ul>
 
-        <div class="code-block">
+          <div class="code-block">
 <pre><code><span class="code-comment">/* Linear DESIGN.md 中的颜色令牌 */</span>
 <span class="code-attr">--canvas</span>:       <span class="code-string">#010102</span>;   <span class="code-comment">/* 页面背景 */</span>
 <span class="code-attr">--surface-1</span>:    <span class="code-string">#0f1011</span>;   <span class="code-comment">/* 卡片背景 */</span>
@@ -108,64 +152,79 @@
 <span class="code-attr">--ink-subtle</span>:   <span class="code-string">#8a8f98</span>;   <span class="code-comment">/* 辅助文字 */</span>
 <span class="code-attr">--primary</span>:      <span class="code-string">#5e6ad2</span>;   <span class="code-comment">/* 品牌色 */</span>
 <span class="code-attr">--hairline</span>:     <span class="code-string">#23252a</span>;   <span class="code-comment">/* 1px 边框 */</span></code></pre>
-        </div>
+          </div>
 
-        <p>
-          把所有规则照搬过来之后，整个页面的气质完全不同了——安静、精密、克制。
-          这就是 Design System 的价值：你不是在设计单个页面，而是在用一套已经验证过的规则做填空题。
-        </p>
-      </section>
+          <p>
+            把这些令牌约束建立起来之后，整个页面的气质完全不同了——安静、精密、克制。
+            这就是 Design System 的价值：在此之上再叠加滚动交互和动态舞台，整站依然稳得住。
+          </p>
+        </section>
 
-      <section class="post-section">
-        <h2 class="post-h2">博客方案</h2>
-        <p>
-          和页面一样，博客也可以直接放在仓库里。我在 <code>/blog/</code> 下建子目录，
-          每篇文章就是一个 HTML 文件。列表页 <code>blog/index.html</code> 手动维护文章列表。
-        </p>
-        <p>
-          这样做有几点好处：
-        </p>
-        <ul>
-          <li><strong>零依赖。</strong>没有生成器、没有数据库、没有后端</li>
-          <li><strong>完全控制渲染。</strong>每一行 HTML 都是自己写的，样式和主页完全一致</li>
-          <li><strong>版本历史。</strong>每篇文章的修改都在 git log 里</li>
-          <li><strong>性能最优。</strong>纯静态文件，加载速度就是网络延迟</li>
-        </ul>
-        <p>
-          代价当然也有：没有编辑器、没有标签系统、没有 RSS——但作为一个个人主页的附属博客，
-          这些都不需要。需要文章多了以后再加一个静态生成器（如 Eleventy）也不迟。
-        </p>
-      </section>
+        <section class="post-section">
+          <h2 class="post-h2">博客方案</h2>
+          <p>
+            和页面一样，博客也可以直接放在仓库里。我在 <code>/blog/</code> 下建子目录，
+            每篇文章就是一个 HTML 文件。列表页 <code>blog/index.html</code> 手动维护文章列表。
+          </p>
+          <p>
+            这样做有几点好处：
+          </p>
+          <ul>
+            <li><strong>零依赖。</strong>没有生成器、没有数据库、没有后端</li>
+            <li><strong>完全控制渲染。</strong>每一行 HTML 都是自己写的，样式和主页完全一致</li>
+            <li><strong>版本历史。</strong>每篇文章的修改都在 git log 里</li>
+            <li><strong>性能最优。</strong>纯静态文件，加载速度基本只取决于网络延迟</li>
+          </ul>
+          <p>
+            等以后文章数量变多，再引入一个极简静态拼装脚本或静态生成器（如 Astro / Eleventy）也不迟。
+          </p>
+        </section>
 
-      <section class="post-section">
-        <h2 class="post-h2">总结</h2>
-        <p>
-          用 GitHub Pages 搭建个人主页其实就三步：
-        </p>
-        <ol>
-          <li>创建一个名为 <code>username.github.io</code> 的仓库</li>
-          <li>写 HTML、CSS，推上去</li>
-          <li>选一个 DESIGN.md，把颜色和间距对齐</li>
-        </ol>
-        <p>
-          整个过程没有花钱，没有配置服务器，没有调试 DevOps——只用了浏览器和终端。
-          如果你想搭一个，可以 <a href="https://github.com/VoltAgent/awesome-design-md" class="link">从这里</a> 开始找灵感。
-        </p>
-      </section>
-    </div>
-  </article>
+        <section class="post-section">
+          <h2 class="post-h2">总结</h2>
+          <p>
+            用 GitHub Pages 搭建个人主页其实就三步：
+          </p>
+          <ol>
+            <li>创建一个名为 <code>username.github.io</code> 的仓库</li>
+            <li>写 HTML、CSS，推上去</li>
+            <li>选一份靠谱的 DESIGN.md，把颜色、间距和交互节奏对齐</li>
+          </ol>
+          <p>
+            整个过程没有花钱，没有配置服务器，没有调试 DevOps——只用了浏览器和终端。
+            如果你想搭一个，可以 <a href="https://github.com/VoltAgent/awesome-design-md" class="link" target="_blank" rel="noopener noreferrer">从这里</a> 开始找灵感。
+          </p>
+        </section>
+      </div>
+
+      <nav class="post-nav" aria-label="延伸阅读">
+        <a href="porting-glsl-to-hlsl.html" class="post-nav-card">
+          <span class="post-nav-label">← 上一篇</span>
+          <span class="post-nav-title">Porting a Ray-Traced Black Hole from GLSL to HLSL</span>
+        </a>
+        <a href="/" class="post-nav-card">
+          <span class="post-nav-label">回到首页 →</span>
+          <span class="post-nav-title">Dieight 动态作品舞台</span>
+        </a>
+      </nav>
+    </article>
+  </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <a href="/" class="footer-brand">Dieight</a>
-      <nav>
-        <a href="/#about">About</a>
-        <a href="/#skills">Skills</a>
-        <a href="/#projects">Projects</a>
-        <a href="/blog/">Blog</a>
+      <nav aria-label="页脚导航">
+        <a href="/#hero">简介</a>
+        <a href="/#showcase">作品</a>
+        <a href="/#skills">技术栈</a>
+        <a href="/blog/">博客</a>
+        <a href="/blackhole/">黑洞 Demo</a>
+        <a href="/rss.xml">RSS</a>
       </nav>
       <span class="caption">&copy; 2026 Dieight</span>
     </div>
   </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>
