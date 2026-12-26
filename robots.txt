@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dieight.github.io/sitemap.xml
+Sitemap: https://dieight.com/sitemap.xml
