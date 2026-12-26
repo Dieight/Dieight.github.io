@@ -8,17 +8,15 @@ export async function onRequest(context) {
 
   if (url.hostname === "www.dieight.com") {
     url.hostname = "dieight.com";
+    url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
 
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return context.next();
-  }
-
+  const isGetOrHead = request.method === "GET" || request.method === "HEAD";
   const isRoot = url.pathname === "/" || url.pathname === "/index.html";
   const isCliPath = url.pathname === "/cli" || url.pathname === "/cli/";
   const ua = request.headers.get("user-agent") || "";
-  const wantsAnsi = isCliPath || (isRoot && (CLI_UA.test(ua) || url.searchParams.get("format") === "ansi"));
+  const wantsAnsi = isGetOrHead && (isCliPath || (isRoot && (CLI_UA.test(ua) || url.searchParams.get("format") === "ansi")));
 
   if (wantsAnsi) {
     return new Response(request.method === "HEAD" ? null : ANSI_CARD, {
@@ -30,6 +28,11 @@ export async function onRequest(context) {
         "x-content-type-options": "nosniff",
       },
     });
+  }
+
+  if (url.protocol === "http:") {
+    url.protocol = "https:";
+    return Response.redirect(url.toString(), 301);
   }
 
   return context.next();
