@@ -13,6 +13,8 @@ Personal homepage, full-screen scroll-driven interactive showcase, WebGL2 black 
 - **Full-Screen WebGL2 Black Hole Lab (`/blackhole/`)**: Schwarzschild zero-geodesic integration, Shakura–Sunyaev accretion disk, Compton-thick gas-reddened envelope, and HDR Gaussian Bloom.
 - **Technical Blog (`/blog/`)**: Pure static HTML articles with reading progress bar, code copy buttons, and RSS feed (`/rss.xml`).
 
+- **Terminal Business Card (`functions/_middleware.js`, `card.json`)**: Running `curl dieight.com` returns an ANSI 256-color relativistic black hole card; browsers render the full-screen homepage as usual.
+
 ## Local Development
 
 ```bash
@@ -23,4 +25,4 @@ npx serve .
 
 ## Deployment
 
-Push to `main` branch — GitHub Pages auto-deploys directly from repository root (`.nojekyll` enabled).
+Hosted on Cloudflare Pages (`dieight` project → `https://dieight.com` with `www.dieight.com` 301 redirect and `functions/_middleware.js` edge middleware). Deploy directly via `npx wrangler pages deploy . --project-name dieight --branch main` or by connecting this repository in Cloudflare Pages.
