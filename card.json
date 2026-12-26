@@ -1,0 +1,37 @@
+{
+  "handle": "Dieight",
+  "tagline": "GPU Shaders · Native 3D · AI Agent Tooling",
+  "website": "https://dieight.com",
+  "email": "hello@dieight.com",
+  "github": "https://github.com/Dieight",
+  "endpoints": {
+    "homepage": "https://dieight.com",
+    "blog": "https://dieight.com/blog/",
+    "blackhole_lab": "https://dieight.com/blackhole/",
+    "blockcolc": "https://blockcolc.dieight.com",
+    "blockcolc_api": "https://api.dieight.com",
+    "card_json": "https://dieight.com/card.json"
+  },
+  "projects": [
+    {
+      "name": "Blockcolc",
+      "stack": "Kotlin · Jetpack Compose · Filament 3D",
+      "url": "https://blockcolc.dieight.com"
+    },
+    {
+      "name": "MoM-BH*-1",
+      "stack": "WebGL2 Relativistic Ray Tracer",
+      "url": "https://dieight.com/blackhole/"
+    },
+    {
+      "name": "Ghostty Blackhole for Windows",
+      "stack": "HLSL · Windows Terminal",
+      "url": "https://github.com/Dieight/ghostty-blackhole-for-windows"
+    },
+    {
+      "name": "dsh-token-poker",
+      "stack": "DeepSeek Harness · Agent Hold'em",
+      "url": "https://github.com/Dieight/dsh-token-poker"
+    }
+  ]
+}
