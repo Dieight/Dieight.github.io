@@ -39,7 +39,7 @@
   const copyEmailLabel = document.getElementById("copy-email-label");
   if (copyEmailBtn && copyEmailLabel) {
     copyEmailBtn.addEventListener("click", async () => {
-      const email = copyEmailBtn.dataset.email || "dieightai@agent.qq.com";
+      const email = copyEmailBtn.dataset.email || "hello@dieight.com";
       try {
         await navigator.clipboard.writeText(email);
       } catch {
