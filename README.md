@@ -13,7 +13,7 @@ Personal homepage, full-screen scroll-driven interactive showcase, WebGL2 black 
 - **Full-Screen WebGL2 Black Hole Lab (`/blackhole/`)**: Schwarzschild zero-geodesic integration, Shakura–Sunyaev accretion disk, Compton-thick gas-reddened envelope, and HDR Gaussian Bloom.
 - **Technical Blog (`/blog/`)**: Pure static HTML articles with reading progress bar, code copy buttons, and RSS feed (`/rss.xml`).
 
-- **Terminal Business Card (`functions/_middleware.js`, `card.json`)**: Running `curl dieight.com` returns an ANSI 256-color relativistic black hole card; browsers render the full-screen homepage as usual.
+- **Terminal Business Card (`functions/_middleware.js`, `card.json`)**: Running `curl https://dieight.com` returns an ANSI 256-color relativistic black hole card; browsers render the full-screen homepage as usual.
 
 ## Local Development
 
@@ -25,4 +25,6 @@ npx serve .
 
 ## Deployment
 
-Hosted on Cloudflare Pages (`dieight` project → `https://dieight.com` with `www.dieight.com` 301 redirect and `functions/_middleware.js` edge middleware). Deploy directly via `npx wrangler pages deploy . --project-name dieight --branch main` or by connecting this repository in Cloudflare Pages.
+Hosted on Cloudflare Pages (`dieight` project → `https://dieight.com` with `www.dieight.com` 301 redirect and `functions/_middleware.js` edge middleware). Deploy the public HTML, CSS, JS, images, XML, card.json, robots.txt, blog and blackhole directories from a staging directory, keeping functions/ in the working directory. Exclude docs, ops and Git metadata from static uploads.
+
+Run `node ops/test-card.mjs` before publishing. The optional `dieight-cli-card` Worker uses `ops/cli-http.mjs` on the exact route `http://dieight.com/` to serve the public terminal card for `curl dieight.com`. Deploy it together with middleware changes. Browsers still redirect to HTTPS. The Worker has no origin or data bindings.

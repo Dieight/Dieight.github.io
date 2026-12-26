@@ -18,6 +18,13 @@ export async function onRequest(context) {
   const ua = request.headers.get("user-agent") || "";
   const wantsAnsi = isGetOrHead && (isCliPath || (isRoot && (CLI_UA.test(ua) || url.searchParams.get("format") === "ansi")));
 
+  // Pages can redirect before running a Function. The HTTP-only Worker
+  // calls this same handler for bare curl, with no origin fetch.
+  if (url.protocol === "http:" && !(isGetOrHead && url.pathname === "/" && CLI_UA.test(ua))) {
+    url.protocol = "https:";
+    return Response.redirect(url.toString(), 301);
+  }
+
   if (wantsAnsi) {
     return new Response(request.method === "HEAD" ? null : ANSI_CARD, {
       status: 200,
@@ -28,11 +35,6 @@ export async function onRequest(context) {
         "x-content-type-options": "nosniff",
       },
     });
-  }
-
-  if (url.protocol === "http:") {
-    url.protocol = "https:";
-    return Response.redirect(url.toString(), 301);
   }
 
   return context.next();

@@ -8,14 +8,14 @@
     <atom:link href="https://dieight.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Porting a Ray-Traced Black Hole from GLSL to HLSL</title>
-      <link>https://dieight.com/blog/porting-glsl-to-hlsl.html</link>
+      <link>https://dieight.com/blog/porting-glsl-to-hlsl</link>
       <guid>https://dieight.com/blog/porting-glsl-to-hlsl.html</guid>
       <pubDate>Mon, 06 Jul 2026 11:45:00 +0800</pubDate>
       <description>把 591 行 GLSL 着色器移植到 Windows Terminal 的 HLSL 接口——语言差异、API 约束和 Schwarzschild 测地线积分。</description>
     </item>
     <item>
       <title>How I Built This Site with GitHub Pages</title>
-      <link>https://dieight.com/blog/building-github-pages.html</link>
+      <link>https://dieight.com/blog/building-github-pages</link>
       <guid>https://dieight.com/blog/building-github-pages.html</guid>
       <pubDate>Thu, 11 Jun 2026 16:22:00 +0800</pubDate>
       <description>从零开始搭建 GitHub Pages 个人主页的完整记录：仓库配置、HTTPS、自动部署以及用 DESIGN.md 统一视觉语言。</description>
